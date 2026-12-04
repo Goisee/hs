@@ -1,0 +1,36 @@
+# 按网页「一档」生成 YOLO 检测集。轮廓用白图，土堆参数用一档。
+# 改完直接运行: python gen_dataset.py
+
+page: "f:/cache/QQ File/滑鼠001 (1).html"
+white_dir: photo1_white
+index: photo1_white/index.csv
+output: dataset
+
+width: 750
+height: 500
+seed: 0
+# 网页难度。1 是一档：缩放 0.05、噪声 0.1、场强 0，倒计时 4.5 秒后用 3 秒淡出。
+level: 1
+
+# 每张白图一类。0 表示 index.csv 里的全部类别。
+max_classes: 0
+train_per_class: 20
+val_per_class: 4
+
+# 白图在着色器局部坐标里的边长。0.22 大约是视频里那块白图形的大小。
+span: 0.22
+# 干扰坑的间距 = span 乘这个范围。越小越密。
+cell_mul: [1.6, 1.9]
+
+# 抽到的时间轴一共按 12 秒计。一档前 4.5 秒在中心、纯白、带倒计时。
+countdown_fraction: 0.375
+# 一档接着用 3 秒把白淡掉。这是占整段 12 秒的比例。
+fade_fraction: 0.25
+# 整段时间轴里，正在变的那一份额外转多少圈。
+spin_turns: [0.6, 1.4]
+
+# 框在着色器掩膜外再扩几像素，把浮雕边包进去。
+box_pad: 6
+# 掩膜像素少过这个数的碎块不标。
+min_pixels: 180
+jpeg_quality: 92
